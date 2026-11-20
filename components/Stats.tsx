@@ -5,7 +5,7 @@ export function Stats() {
   return (
     <section className="bg-background py-10">
       <Container>
-        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STATS.map(({ value, label, icon: Icon }) => (
             <div
               key={label}

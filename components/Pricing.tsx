@@ -3,6 +3,7 @@ import { PRICING } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CtaButtons } from "@/components/ui/CtaButtons";
+import { PriceDetails } from "@/components/PriceDetails";
 
 export function Pricing() {
   return (
@@ -11,7 +12,7 @@ export function Pricing() {
         <SectionHeading
           eyebrow="อัตราค่าบริการ"
           title="ราคาเริ่มต้นตามขนาดรถ"
-          description="ราคาเป็นเรตเริ่มต้นโดยประมาณ ค่าบริการจริงขึ้นกับระยะทาง จำนวนชั้น และปริมาณของ — แจ้งชัดเจนก่อนเริ่มงานเสมอ"
+          description="ราคาเริ่มต้นงานในกรุงเทพฯ รวมรถ น้ำมัน คนยก และอุปกรณ์ห่อกันกระแทกแล้ว ราคาจริงแจ้งเป็นเหมารวมหลังดูรายการของ"
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
@@ -68,24 +69,32 @@ export function Pricing() {
                 </span>
               </div>
 
+              <ul className={`mt-5 flex-1 space-y-2 text-sm ${tier.highlighted ? "text-white/85" : "text-slate"}`}>
+                {tier.included.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <Check
+                      className={`mt-0.5 size-4 shrink-0 ${tier.highlighted ? "text-accent" : "text-brand"}`}
+                      strokeWidth={3}
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
               <p
-                className={`mt-5 flex items-start gap-2 border-t pt-5 text-sm ${
+                className={`mt-6 border-t pt-5 text-sm ${
                   tier.highlighted
                     ? "border-white/15 text-white/80"
                     : "border-line text-slate"
                 }`}
               >
-                <Check
-                  className={`mt-0.5 size-4 shrink-0 ${
-                    tier.highlighted ? "text-accent" : "text-brand"
-                  }`}
-                  strokeWidth={3}
-                />
-                เหมาะกับ: {tier.suitableFor}
+                <span className="font-semibold">เหมาะกับ:</span> {tier.suitableFor}
               </p>
             </article>
           ))}
         </div>
+
+        <PriceDetails />
 
         <div className="mt-12 flex flex-col items-center gap-4 rounded-2xl bg-surface p-8 text-center">
           <p className="text-lg font-semibold text-navy">

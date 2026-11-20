@@ -1,5 +1,5 @@
 import { Truck, Phone, MessageCircle, Mail } from "lucide-react";
-import { BRAND, CONTACT, NAV_LINKS, SERVICES } from "@/lib/site";
+import { BRAND, CONTACT, DEMO_NOTICE, NAV_LINKS, SERVICES } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 
 export function Footer() {
@@ -15,8 +15,8 @@ export function Footer() {
               <span className="font-display text-lg font-bold">{BRAND.name}</span>
             </div>
             <p className="mt-4 text-sm leading-relaxed">
-              {BRAND.nameTh} — บริการขนย้ายครบวงจร ทีมงานมืออาชีพ ประกันความเสียหาย
-              ราคาชัดเจน ให้บริการทั่วประเทศ
+              {BRAND.legalName} — รับขนย้ายบ้าน คอนโด สำนักงาน และเหมารถข้ามจังหวัด
+              ตั้งแต่ปี {BRAND.established} ทีมยกและรถเป็นของบริษัทเอง
             </p>
           </div>
 
@@ -63,8 +63,9 @@ export function Footer() {
         </div>
 
         <p className="mt-6 text-xs text-white/50">
-          © {BRAND.established} {BRAND.nameTh}. สงวนลิขสิทธิ์
+          © {BRAND.established}–{BRAND.currentYear} {BRAND.legalName} สงวนลิขสิทธิ์
         </p>
+        <p className="mt-1 text-xs text-white/40">{DEMO_NOTICE}</p>
         <p className="mt-1 text-xs text-white/40">
           พัฒนาเว็บไซต์โดย{" "}
           <a

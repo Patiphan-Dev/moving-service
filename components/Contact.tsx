@@ -1,10 +1,18 @@
-import { Phone, MessageCircle, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, MessageCircle, Mail, MapPin, Clock, Building, Warehouse, Truck } from "lucide-react";
 import { CONTACT } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { QuoteForm } from "@/components/QuoteForm";
 
+const LOCATION_ITEMS = [
+  { icon: MapPin, text: `สำนักงาน: ${CONTACT.address}` },
+  { icon: Warehouse, text: `โกดัง: ${CONTACT.warehouse}` },
+  { icon: Clock, text: CONTACT.hours },
+  { icon: Truck, text: CONTACT.fieldHours },
+];
+
 const CONTACT_ITEMS = [
-  { icon: Phone, label: "โทรศัพท์", value: CONTACT.phoneDisplay, href: `tel:${CONTACT.phone}` },
+  { icon: Phone, label: "สายด่วนจองคิว", value: CONTACT.phoneDisplay, href: `tel:${CONTACT.phone}` },
+  { icon: Building, label: "สำนักงาน", value: CONTACT.officePhoneDisplay, href: `tel:${CONTACT.officePhone}` },
   { icon: MessageCircle, label: "LINE", value: CONTACT.lineId, href: CONTACT.lineUrl },
   { icon: Mail, label: "อีเมล", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
 ];
@@ -47,16 +55,14 @@ export function Contact() {
               ))}
             </ul>
 
-            <div className="mt-6 space-y-2 text-sm text-white/70">
-              <p className="flex items-center gap-2">
-                <MapPin className="size-4 text-accent" strokeWidth={2.2} />
-                {CONTACT.address}
-              </p>
-              <p className="flex items-center gap-2">
-                <Clock className="size-4 text-accent" strokeWidth={2.2} />
-                {CONTACT.hours}
-              </p>
-            </div>
+            <ul className="mt-6 space-y-2.5 text-sm text-white/70">
+              {LOCATION_ITEMS.map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-start gap-2">
+                  <Icon className="mt-0.5 size-4 shrink-0 text-accent" strokeWidth={2.2} />
+                  {text}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <QuoteForm />

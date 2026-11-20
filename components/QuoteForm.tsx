@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Send, CheckCircle2, Phone } from "lucide-react";
 import { CONTACT, SERVICES } from "@/lib/site";
+import { Field } from "@/components/ui/FormField";
 
 interface FormState {
   name: string;
@@ -87,7 +88,7 @@ export function QuoteForm() {
             value={form.phone}
             onChange={(e) => update("phone", e.target.value)}
             className="input"
-            placeholder="08X-XXX-XXXX"
+            placeholder="เช่น 0812345678"
           />
         </Field>
       </div>
@@ -111,7 +112,7 @@ export function QuoteForm() {
           value={form.route}
           onChange={(e) => update("route", e.target.value)}
           className="input"
-          placeholder="เช่น คอนโดอโศก → บ้านนนทบุรี"
+          placeholder="เช่น คอนโดอโศก ชั้น 12 → บ้านเดี่ยว ราชพฤกษ์"
         />
       </Field>
 
@@ -121,7 +122,7 @@ export function QuoteForm() {
           value={form.note}
           onChange={(e) => update("note", e.target.value)}
           className="input resize-none"
-          placeholder="จำนวนของ ชั้น วันที่สะดวก ฯลฯ"
+          placeholder="ของชิ้นใหญ่ มีลิฟต์ไหม วันที่สะดวก ฯลฯ"
         />
       </Field>
 
@@ -133,27 +134,5 @@ export function QuoteForm() {
         ส่งคำขอใบเสนอราคา
       </button>
     </form>
-  );
-}
-
-function Field({
-  label,
-  children,
-  required,
-  className = "",
-}: {
-  label: string;
-  children: React.ReactNode;
-  required?: boolean;
-  className?: string;
-}) {
-  return (
-    <label className={`block ${className}`}>
-      <span className="mb-1.5 block text-sm font-medium text-navy">
-        {label}
-        {required && <span className="text-accent"> *</span>}
-      </span>
-      {children}
-    </label>
   );
 }

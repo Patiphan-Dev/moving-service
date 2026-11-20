@@ -1,6 +1,13 @@
-import { MapPin } from "lucide-react";
-import { SERVICE_AREAS } from "@/lib/site";
+import { MapPin, Warehouse } from "lucide-react";
+import { CONTACT, SERVICE_AREAS } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
+import { MediaFill } from "@/components/ui/MediaFill";
+
+const GRID_PATTERN = {
+  backgroundImage:
+    "linear-gradient(white 1px, transparent 0), linear-gradient(90deg, white 1px, transparent 0)",
+  backgroundSize: "40px 40px",
+};
 
 export function ServiceAreas() {
   return (
@@ -12,46 +19,46 @@ export function ServiceAreas() {
               พื้นที่ให้บริการ
             </span>
             <h2 className="mt-3 text-3xl font-bold text-navy sm:text-4xl">
-              ให้บริการทั่วกรุงเทพฯ ปริมณฑล และต่างจังหวัด
+              กรุงเทพฯ ปริมณฑล และเหมาคันทั่วประเทศ
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate">
-              ครอบคลุมงานย้ายในเมืองและงานเหมาคันข้ามจังหวัด
-              ไม่ว่าปลายทางจะอยู่ที่ไหน เราวางแผนเส้นทางและทีมงานให้พร้อม
+              รถออกจากโกดังบางพลีทุกเช้า งานในเมืองเข้าถึงหน้างานได้ภายใน 1 ชั่วโมง
+              ส่วนงานต่างจังหวัดคิดเป็นราคาเหมาตามเส้นทาง
             </p>
 
-            <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {SERVICE_AREAS.map((area) => (
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {SERVICE_AREAS.map(({ zone, detail }) => (
                 <li
-                  key={area}
-                  className="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-sm font-medium text-navy"
+                  key={zone}
+                  className="flex items-start gap-2 rounded-lg border border-line bg-white px-3 py-2.5"
                 >
-                  <MapPin className="size-4 shrink-0 text-accent" strokeWidth={2.4} />
-                  {area}
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-accent" strokeWidth={2.4} />
+                  <span>
+                    <span className="block text-sm font-semibold text-navy">{zone}</span>
+                    <span className="block text-xs text-slate">{detail}</span>
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* แผนที่เชิงสัญลักษณ์ */}
           <div className="relative aspect-square overflow-hidden rounded-3xl bg-navy p-8">
-            <div
-              aria-hidden
-              className="absolute inset-0 opacity-10"
-              style={{
-                backgroundImage:
-                  "linear-gradient(white 1px, transparent 0), linear-gradient(90deg, white 1px, transparent 0)",
-                backgroundSize: "40px 40px",
-              }}
+            <div aria-hidden className="absolute inset-0 opacity-10" style={GRID_PATTERN} />
+            <MediaFill
+              id="fleet-warehouse"
+              alt="รถขนย้ายของบริษัทจอดเรียงที่ลานโกดัง"
+              sizes="(min-width: 1024px) 50vw, 100vw"
             />
-            <div className="relative flex h-full flex-col items-center justify-center text-center">
-              <span className="grid size-20 place-items-center rounded-full bg-accent/20 ring-1 ring-accent/40">
-                <MapPin className="size-10 text-accent" strokeWidth={2} />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
+            <div className="relative flex h-full flex-col justify-end">
+              <span className="grid size-14 place-items-center rounded-full bg-accent/20 ring-1 ring-accent/40">
+                <Warehouse className="size-7 text-accent" strokeWidth={2} />
               </span>
-              <p className="mt-6 font-display text-2xl font-bold text-white">
-                ครอบคลุมทั่วประเทศ
+              <p className="mt-5 font-display text-2xl font-bold text-white">
+                โกดังและลานจอดรถ บางพลี
               </p>
-              <p className="mt-2 text-sm text-white/70">
-                สอบถามพื้นที่ปลายทางของคุณได้ทาง LINE หรือโทรสอบถาม
+              <p className="mt-2 text-sm leading-relaxed text-white/75">
+                {CONTACT.warehouse}
               </p>
             </div>
           </div>

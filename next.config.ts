@@ -1,19 +1,12 @@
 import type { NextConfig } from "next";
 
-const SECURITY_HEADERS = [
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  {
-    key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=()",
-  },
-];
-
+/**
+ * Static export สำหรับ Cloudflare Workers (static assets)
+ * security headers ย้ายไปที่ public/_headers เพราะ headers() ใช้กับ output: "export" ไม่ได้
+ */
 const nextConfig: NextConfig = {
-  async headers() {
-    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
-  },
+  output: "export",
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
